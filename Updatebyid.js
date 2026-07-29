@@ -73,10 +73,17 @@ function Update(){
                 return;
             }
             seterrors({});
-            const response=await axios.put(`http://localhost:3000/api/book/${id}`,book)
+            const token=localStorage.getItem("token");
+            const response=await axios.put(`http://localhost:3000/api/book/${id}`,book,
+                {
+                  headers: {
+                    Authorization: `Bearer ${token}`
+                  }
+                }
+            )
             console.log(response.data);
             setmsg(["Book updated succesfully"]);
-            navigate("/add");
+            navigate("/get");
         }
         catch(err){
             console.log(err.response.data);
@@ -86,9 +93,14 @@ function Update(){
     useEffect(() => {
     const fetchBook = async () => {
         try {
-            const response = await axios.get(
-                `http://localhost:3000/api/book/${id}`
-            );
+            const token=localStorage.getItem("token");
+            const response = await axios.get(`http://localhost:3000/api/book/${id}`,
+                                          {
+                                          headers:{
+                                          Authorization:`Bearer ${token}`
+                                          }
+                                          }
+                                      )
             setbook(response.data);
         }
         catch(err) {
